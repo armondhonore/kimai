@@ -1,0 +1,26 @@
+application:
+  name: kimai
+  pods:
+  - name: app
+    image: mirror.gcr.io/kimai/kimai2:apache
+    path: /
+    servicePorts:
+    - 8001
+    vars:
+      DATABASE_URL: mysql://kimai:kimai@kimai-db.pod:3306/kimai
+      APP_SECRET: kimai-nexlayer-secret-2024
+      TRUSTED_HOSTS: relaxed-weasel-kimai.cloud.nexlayer.ai
+      MAILER_URL: "null://localhost"
+  - name: kimai-db
+    image: mirror.gcr.io/library/mysql:8.0
+    servicePorts:
+    - 3306
+    vars:
+      MYSQL_DATABASE: kimai
+      MYSQL_USER: kimai
+      MYSQL_PASSWORD: kimai
+      MYSQL_ROOT_PASSWORD: rootpassword
+    volumes:
+    - name: kimai-db-data
+      mountPath: /var/lib/mysql
+      size: 5Gi
